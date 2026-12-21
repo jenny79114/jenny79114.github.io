@@ -128,6 +128,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:calc(12px*va
 .card:only-child{flex-direction:row}.card:only-child .thumb{width:36%;height:auto}
 .thumb{height:155px;gap:10px}.body{padding:22px}.thumb svg.ic{width:70px;height:70px}
 .story summary{color:var(--blue)}
+.links{flex-wrap:wrap;gap:8px;margin-top:12px}.links a{padding:0 12px;min-height:44px}.links a::after{content:"↗";margin-left:5px}
+@media(min-width:941px){.card:not(:only-child) .who{margin-top:0}.card:not(:has(.links)) .body{padding-bottom:78px}}
 @media(min-width:941px){
   .tags{align-content:flex-start}
   .tags span{padding-inline:6px}
@@ -159,26 +161,26 @@ const CATS=[
 const STATUS={used:"實際應用",live:"已上線",trial:"試行中",proto:"原型"};
 let MAXICON=3;
 const ITEMS=[
- {short:"請款檔",ico:"table",cat:"forms",type:"網頁工具",status:"trial",ai:["Claude Code"],i1:"doc",i2:"table",from:"發票 PDF",to:"請款 Excel",
+ {short:"請款檔",links:[["開啟工具","https://claude.ai/artifact/7q3eVHc3is8f32VpifC5gg"],["案例簡報","https://claude.ai/artifact/BUaPEpBT2a95tiZF8toFtZ"]],ico:"table",cat:"forms",type:"網頁工具",status:"trial",ai:["Claude Code"],i1:"doc",i2:"table",from:"發票 PDF",to:"請款 Excel",
   title:"發票自動整理成請款檔",prob:"同事得逐張輸入發票，核對時還要從整批資料裡找出漏填的那一張",who:"行政同仁",
   note:"我用 Claude Code 做了請款工具，讓同事點選缺漏欄位就能跳到對應的發票，對照原圖補填。我用 44 張油資發票測試 Excel 匯出功能，另有同事用真實發票完成請款試用"},
  {short:"課程企劃",ico:"doc",cat:"flow",type:"104 高年級",status:"used",ai:["Claude Cowork"],i1:"note",i2:"doc",from:"市場需求",to:"課程企劃",title:"從學員想學的事，規劃一堂課",prob:"每次開新課，都得重新整理講師資料、課程規劃表和招生文案",who:"官方課程團隊",
   note:"我在 104 高年級負責官方課程，從分析市場需求、邀約講師到直播和課後服務。我把企劃與文案的寫法整理成範本，用 AI 協助起草，再把檢查清單分享給團隊，準備時間從 11 天縮短到 5 天"},
  {short:"錄播教學",ico:"films",cat:"flow",type:"104 高年級",status:"used",ai:["Claude Code"],i1:"films",i2:"layers",from:"課程影片",to:"字幕與字卡",title:"讓下一支教學影片沿用字幕設定",prob:"每剪一支影片，都要重新調整字幕和字卡，花了不少時間",who:"官方課程團隊",
   note:"我用 Claude Code 把字幕與字卡的設定整理成可重複使用的格式。以 5 分鐘的錄播教學影片為例，後製時間從 7.5 小時縮短到 2 小時"},
- {short:"會議記錄",ico:"note",cat:"flow",type:"網頁工具",status:"trial",ai:["Claude"],i1:"note",i2:"list",from:"關鍵字",to:"會議記錄",
+ {short:"會議記錄",links:[["開啟工具","https://claude.ai/artifact/2MDPedwBDbL5RWHTL3Hhkd"]],ico:"note",cat:"flow",type:"網頁工具",status:"trial",ai:["Claude"],i1:"note",i2:"list",from:"關鍵字",to:"會議記錄",
   title:"開會時隨手記，AI 整理成會議記錄",prob:"邊聽邊打又要排版，後續要追的事常常漏記",who:"輪流做會議記錄的同仁",
   note:"我讓記錄人先記下討論重點，再由 AI 整理會議記錄，將需要追蹤的事項單獨列出，方便會後逐項核對"},
- {short:"呼吸器判斷",ico:"branch",cat:"lookup",type:"網頁工具",status:"live",ai:["Gemini"],i1:"branch",i2:"check",from:"一步步點選",to:"處理方式",
+ {short:"呼吸器判斷",links:[["開啟工具","https://share.gemini.google/IwIjbiA4WwN4"],["案例簡報","https://claude.ai/artifact/3YpNqNPxDt7upWPpcWXfdb"]],ico:"branch",cat:"lookup",type:"網頁工具",status:"live",ai:["Gemini"],i1:"branch",i2:"check",from:"一步步點選",to:"處理方式",
   title:"呼吸器問題一步步判斷",prob:"門市遇到呼吸器問題，不知道怎麼判斷、要轉給誰處理",who:"門市同仁",
   note:"我把門市常見的問題整理成一連串選項，讓同事依現場情況一步步查詢，找到處理方式或需要聯繫的窗口"},
- {short:"影片審閱",ico:"films",cat:"lookup",type:"網頁工具",status:"live",ai:["Codex"],i1:"films",i2:"layers",from:"看影片、記意見",to:"後台看進度",
+ {short:"影片審閱",links:[["開啟工具","https://clinico-40-hub.ruddypig6.chatgpt.site/"]],ico:"films",cat:"lookup",type:"網頁工具",status:"live",ai:["Codex"],i1:"films",i2:"layers",from:"看影片、記意見",to:"後台看進度",
   title:"活動影片審閱，從看片到追進度",prob:"影片多、版本多，修改意見散在訊息裡，常搞不清楚要看哪一版、改到哪裡",who:"活動籌備小組、影片審閱主管",
   note:"我把影片版本、審閱意見和進度放在同一個頁面，方便籌備同仁確認主管看的是哪一版，還有哪些地方要改"},
- {short:"AI 新聞",ico:"slides",cat:"auto",type:"自動排程",status:"live",ai:["Claude"],i1:"clock",i2:"slides",from:"每天自動",to:"AI 新聞簡報",
+ {short:"AI 新聞",links:[["查看新聞簡報","https://drive.google.com/drive/folders/1dHC--34upbmO95jEt9HxxgTE6HnyBm1f?usp=drive_link"]],ico:"slides",cat:"auto",type:"自動排程",status:"live",ai:["Claude"],i1:"clock",i2:"slides",from:"每天自動",to:"AI 新聞簡報",
   title:"每天早上自動產出 AI 新聞簡報",prob:"想跟上 AI 的新消息，但沒時間自己找、自己整理",who:"想了解 AI 新知的同仁、課程學員",
   note:"我把蒐集 AI 新聞和製作簡報的工作排在每天早上，讓同事和學員可以先看重點，再挑感興趣的主題深入了解"},
- {short:"需求篩選",ico:"chat",cat:"auto",type:"自動排程",status:"trial",ai:["Claude"],i1:"chat",i2:"people",from:"社群貼文",to:"待確認清單",
+ {short:"需求篩選",links:[["案例簡報","https://claude.ai/artifact/1ZAHMcwEQMS3MmL5a5975J"]],ico:"chat",cat:"auto",type:"自動排程",status:"trial",ai:["Claude"],i1:"chat",i2:"people",from:"社群貼文",to:"待確認清單",
   title:"從 Threads 找出正在評估手術的討論",prob:"Threads 貼文太多，很難找到哪些人正在評估近視雷射",who:"行銷團隊",
   note:"有人追問術式，可能只是好奇。我調整搜尋關鍵字與分類條件，讓 Claude 每天唯讀搜尋。10 個執行日共收錄 77 筆討論，其中 24 筆由 AI 初判有明確需求，回覆前須由人確認"}
 ];
@@ -260,6 +262,18 @@ cats.forEach(c=>{
     b.appendChild(el("p","prob",it.prob));
     b.appendChild(el("div","who","給 "+it.who));
     const d=el("details","story");d.appendChild(el("summary",null,"看我怎麼做"));d.appendChild(el("p",null,it.note));b.appendChild(d);
+    if(it.links){
+      const actions=el("div","links");
+      for(const [label,url] of it.links){
+        const a=el("a",actions.children.length?"":"pri",label);
+        a.href=url;
+        a.target="_blank";
+        a.rel="noopener noreferrer";
+        a.setAttribute("aria-label",it.short+"："+label+"（另開分頁）");
+        actions.appendChild(a);
+      }
+      b.appendChild(actions);
+    }
     t.appendChild(b);sc.appendChild(t);
   });
   sec.appendChild(sc);
@@ -270,7 +284,7 @@ cats.forEach(c=>{
 const rows=[...main.querySelectorAll(".scroller")].filter(row=>row.children.length>1);
 function alignCards(){
   for(const row of rows){
-    const groups=[".tags","h3",".prob",".who",".story summary"].map(sel=>[...row.querySelectorAll(sel)]);
+    const groups=[".tags","h3",".prob",".who",".story summary",".links"].map(sel=>[...row.querySelectorAll(sel)]);
     for(const cell of groups.flat())cell.style.minHeight="";
     if(!matchMedia("(min-width:941px)").matches)continue;
     const heights=groups.map(group=>Math.max(...group.map(cell=>cell.getBoundingClientRect().height)));
