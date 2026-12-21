@@ -128,6 +128,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:calc(12px*va
 .card:only-child{flex-direction:row}.card:only-child .thumb{width:36%;height:auto}
 .thumb{height:155px;gap:10px}.body{padding:22px}.thumb svg.ic{width:70px;height:70px}
 .story summary{color:var(--blue)}
+@media(min-width:941px){
+  .tags{align-content:flex-start}
+  .tags span{padding-inline:6px}
+  .tags{column-gap:4px}
+}
 @media(max-width:940px){
 .menu>a{display:none}.hero{padding-top:26px}.hero h1{font-size:calc(min(7vw,32px)*var(--z));line-height:1.25}
 .by{margin-top:14px;gap:4px}.by .bt{white-space:normal;text-indent:-1em}
@@ -261,6 +266,21 @@ cats.forEach(c=>{
   main.appendChild(sec);
 });
 
+// Align the collapsed content only. Expanded stories keep their own height.
+const rows=[...main.querySelectorAll(".scroller")].filter(row=>row.children.length>1);
+function alignCards(){
+  for(const row of rows){
+    const groups=[".tags","h3",".prob",".who",".story summary"].map(sel=>[...row.querySelectorAll(sel)]);
+    for(const cell of groups.flat())cell.style.minHeight="";
+    if(!matchMedia("(min-width:941px)").matches)continue;
+    const heights=groups.map(group=>Math.max(...group.map(cell=>cell.getBoundingClientRect().height)));
+    groups.forEach((group,i)=>group.forEach(cell=>cell.style.minHeight=heights[i]+"px"));
+  }
+}
+alignCards();
+document.fonts.ready.then(alignCards);
+window.addEventListener("resize",alignCards);
+new MutationObserver(alignCards).observe(document.documentElement,{attributes:true,attributeFilter:["style"]});
 const nav=document.querySelector(".nav");
 const links=[...menu.querySelectorAll(":scope>a")];
 function syncNav(){
