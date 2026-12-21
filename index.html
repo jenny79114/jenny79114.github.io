@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jenny at Work｜AI 實作工具與案例</title>
+<meta name="description" content="Jenny 的 AI 實作案例，從發票請款、社群需求篩選到課程企劃與影片製作">
+<style>
+:root{--z:1;color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--top:light-dark(#fff,#0a0a0a);--thumb:light-dark(#f0f6ff,#15202e);--tilebd:light-dark(#d6e6fa,#26364c);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989d);--line:light-dark(#d2d2d7,#424245);--blue:light-dark(#0071e3,#2997ff);--btint:light-dark(#f0f6ff,#15202e);--g1:light-dark(#86868b,#8e8e93);--g2:light-dark(#e8e8ed,#3a3a3c);--nav:light-dark(rgba(255,255,255,.86),rgba(22,22,23,.86))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(17px*var(--z))/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Microsoft JhengHei","Noto Sans TC","Segoe UI",sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{width:min(980px,calc(100% - 44px));margin-left:auto;margin-right:auto}
+a{color:inherit}
+button{font:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 50%,transparent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.story{margin-top:18px;font-size:calc(16px * var(--z));line-height:1.75}.story summary{cursor:pointer;color:#0666bd;font-weight:600}.story p{margin:10px 0 0}.ctl[hidden]{display:none!important}@media(max-width:760px){#lineup{grid-template-columns:1fr 1fr!important;row-gap:22px}.icons{flex-wrap:wrap}}</style></head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;min-height:52px;flex-wrap:wrap;padding:6px 0}
+.brand{font-size:calc(21px*var(--z));font-weight:600;letter-spacing:-.02em;white-space:nowrap;text-decoration:none}
+.menu{display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap}
+.menu>a{padding:6px 0;color:var(--mute);font-size:calc(14px*var(--z));text-decoration:none;border-bottom:1.5px solid transparent}
+.menu>a:hover{color:var(--ink)}
+.menu>a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.aa{position:relative}
+.aa>button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:980px;min-width:40px;height:30px;padding:0 10px;cursor:pointer;font-size:14px;font-weight:600}
+.pop{position:absolute;right:0;top:40px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.12);white-space:nowrap;z-index:30}
+.pop[hidden]{display:none}
+.pop small{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
+.pop .zr{display:flex;align-items:center;gap:6px}
+.pop .zr button{border:0;background:var(--bg);color:var(--ink);border-radius:9px;min-width:40px;height:34px;cursor:pointer;font-size:15px;font-weight:600}
+.pop .zr button:disabled{opacity:.3;cursor:default}
+.pop .zr .zl{background:none;font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums;min-width:52px}
+</style>
+<nav class="nav" aria-label="頁面導覽">
+<div class="wrap">
+<a class="brand" href="#top">AI 實作工具與案例</a>
+<div class="menu" id="menu">
+<div class="aa"><button type="button" id="aaBtn" aria-expanded="false" aria-controls="aaPop" aria-label="文字大小">Aa</button><div class="pop" id="aaPop" hidden role="group" aria-label="文字大小"><small>文字大小</small><div class="zr"><button type="button" id="zDn" aria-label="文字縮小">A−</button><button type="button" class="zl" id="zLb" title="點一下回到 100%">100%</button><button type="button" id="zUp" aria-label="文字放大">A+</button></div></div></div>
+</div>
+</div>
+</nav>
+
+<style>
+.top{background:var(--top)}
+.hero{padding-top:clamp(64px,9vw,96px);text-align:center}
+.hero h1{margin:0;font-size:calc(clamp(36px,5.2vw,56px)*var(--z));line-height:1.07;font-weight:700;letter-spacing:-.035em}
+.hero h1 span{color:var(--mute)}
+.by{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-size:calc(17px*var(--z));color:var(--mute)}
+.by .bt{white-space:normal}@media (max-width:760px){.by .bt{font-size:calc(15px*var(--z))}}.by b{color:var(--ink);font-weight:600}
+.av{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--top);display:grid;place-items:center;font-weight:700;font-size:calc(14px*var(--z));flex:none}
+.lineup{display:grid;margin-top:56px}
+.grp{padding:0 8px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.grp+.grp{border-left:1px solid var(--line)}
+.grp>a{font-size:calc(14px*var(--z));font-weight:600;color:var(--mute);text-decoration:none}
+.grp>a:hover{color:var(--ink)}
+.icons{display:flex;justify-content:center;gap:clamp(10px,1.6vw,16px);flex-wrap:wrap}
+.ico{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;width:76px}.ico b{white-space:nowrap}
+.ico .tl{width:64px;height:64px;border-radius:16px;background:var(--thumb);border:1px solid var(--tilebd);display:grid;place-items:center;transition:transform .2s}
+.ico:hover .tl{transform:translateY(-2px)}
+.ico .tl svg{width:42px;height:42px}
+.ico b{font-size:calc(14px*var(--z));font-weight:600;line-height:1.3;text-align:center}
+.ico small{font-size:calc(13px*var(--z));color:var(--mute)}
+.more .tl{font-size:calc(17px*var(--z));font-weight:600;color:var(--blue)}
+.pts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;margin-top:56px;padding:22px 0 clamp(56px,7vw,80px);border-top:1px solid var(--line);font-size:calc(17px*var(--z));color:var(--mute)}
+.pts span+span::before{content:"·";margin-right:28px;color:var(--g1)}
+.pts .ais{color:var(--blue)}
+@media (max-width:760px){.menu>a{display:none}.by{flex-direction:column;gap:8px}.by>span:last-child{display:flex;flex-direction:column;gap:2px}.by>span:last-child b+*{}.icons{gap:10px}.ico{width:auto}.ico b{white-space:nowrap;font-size:calc(13px*var(--z))}.ico .tl{width:56px;height:56px;border-radius:14px}.ico .tl svg{width:36px;height:36px}.thumb{height:180px}.lineup{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:36px}.grp:nth-child(odd){border-left:0}.pts span+span::before{display:none}}
+</style>
+<header class="top" id="top">
+<div class="wrap hero">
+<h1>用 AI 優化工作流程<br><span>從最花時間的那一步開始</span></h1>
+<div class="by"><span class="av" aria-hidden="true">J</span><span><b>Jenny</b><span class="bt">　記錄我用 AI 解決工作問題的案例</span></span></div>
+<div class="lineup" id="lineup" aria-label="案例總覽"></div>
+<div class="pts"><span>需求訪談</span><span>工具開發與試用</span><span class="ais">Claude・Gemini・Codex</span></div>
+</div>
+</header>
+
+<style>
+.sec{padding-top:clamp(64px,8vw,96px)}
+.sec:last-of-type{padding-bottom:clamp(64px,8vw,96px)}
+.sh h2{margin:0;font-size:calc(clamp(32px,4vw,40px)*var(--z));line-height:1.1;font-weight:700;letter-spacing:-.03em}
+.sh p{text-wrap:balance;margin:10px 0 0;font-size:calc(clamp(19px,2vw,21px)*var(--z));color:var(--mute);line-height:1.38}
+.scroller{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:32px max(22px,calc((100% - 980px)/2)) 24px;scroll-padding-inline:max(22px,calc((100% - 980px)/2));scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(400px,84vw);scroll-snap-align:start;background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 18px rgba(0,0,0,.06);transition:box-shadow .3s}
+.card.flash{box-shadow:0 0 0 3px var(--blue),0 4px 18px rgba(0,0,0,.06)}
+.thumb{background:var(--thumb);height:220px;display:flex;align-items:center;justify-content:center;gap:20px}
+.thumb svg.ic{width:84px;height:84px;flex:none}
+.thumb svg.ar{width:44px;height:14px;flex:none}
+.body{padding:28px 30px 32px;display:flex;flex-direction:column;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ty{font-size:calc(13px*var(--z));background:var(--bg);border-radius:980px;padding:3px 10px}
+.st{font-size:calc(13px*var(--z));border-radius:980px;padding:2px 10px;font-weight:600;border:1px solid var(--ink)}
+.st.live{background:var(--ink);color:var(--card)}
+.st.proto{border-color:var(--g1);color:var(--mute)}
+.ai{font-size:calc(13px*var(--z));background:var(--btint);color:var(--blue);border-radius:980px;padding:3px 10px;font-weight:500}
+.card h3{text-wrap:balance;margin:16px 0 0;font-size:calc(24px*var(--z));line-height:1.25;font-weight:700;letter-spacing:-.025em}
+.prob{margin:10px 0 0;font-size:calc(17px*var(--z));color:var(--mute);line-height:1.5}
+.who{margin-top:auto;padding-top:20px;font-size:calc(14px*var(--z));color:var(--mute)}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.links a{min-height:40px;display:inline-flex;align-items:center;padding:0 20px;border-radius:980px;text-decoration:none;font-size:calc(17px*var(--z));color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);transition:background .15s}
+.links a.pri{background:var(--blue);color:#fff;box-shadow:none}
+.links a:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.links a.pri:hover{background:color-mix(in srgb,var(--blue) 88%,#000)}
+.ctl{display:flex;justify-content:flex-end;gap:14px}
+.ctl[hidden]{display:none}
+.ctl button{width:36px;height:36px;border-radius:50%;border:0;background:light-dark(#e8e8ed,#333336);color:var(--ink);cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center}
+.ctl button:disabled{opacity:.35;cursor:default}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:calc(12px*var(--z));padding:18px 0 40px}
+</style>
+<main id="secs"></main>
+<footer><div class="wrap">Jenny 的 AI 實作紀錄　·　最後更新 2026/12/21</div></footer>
+
+<script>
+{
+const CATS=[
+ {id:"forms",name:"表單自動化",q:"原本要手打的資料，能不能自動產生？"},
+ {id:"flow",name:"流程助手",q:"準備一堂課或整理一場會議，哪些步驟可以交給 AI？"},
+ {id:"lookup",name:"查詢追蹤",q:"資訊很多的時候，怎麼一眼找到答案？"},
+ {id:"auto",name:"自動排程",q:"每天重複的事，能不能自己完成？"}];
+const STATUS={used:"實際應用",live:"已上線",trial:"試行中",proto:"原型"};
+let MAXICON=3;
+const ITEMS=[
+ {short:"請款檔",ico:"table",cat:"forms",type:"網頁工具",status:"trial",ai:["Claude Code"],i1:"doc",i2:"table",from:"發票 PDF",to:"請款 Excel",
+  title:"發票自動整理成請款檔",prob:"同事得逐張輸入發票，核對時還要從整批資料裡找出漏填的那一張",who:"行政同仁",
+  note:"我用 Claude Code 做了請款工具，讓同事點選缺漏欄位就能跳到對應的發票，對照原圖補填。我用 44 張油資發票測試 Excel 匯出功能，另有同事用真實發票完成請款試用"},
+ {short:"課程企劃",ico:"doc",cat:"flow",type:"104 高年級",status:"used",ai:["Claude Cowork"],i1:"note",i2:"doc",from:"市場需求",to:"課程企劃",title:"從學員想學的事，規劃一堂課",prob:"每次開新課，都得重新整理講師資料、課程規劃表和招生文案",who:"官方課程團隊",
+  note:"我在 104 高年級負責官方課程，從分析市場需求、邀約講師到直播和課後服務。我把企劃與文案的寫法整理成範本，用 AI 協助起草，再把檢查清單分享給團隊，準備時間從 11 天縮短到 5 天"},
+ {short:"錄播教學",ico:"films",cat:"flow",type:"104 高年級",status:"used",ai:["Claude Code"],i1:"films",i2:"layers",from:"課程影片",to:"字幕與字卡",title:"讓下一支教學影片沿用字幕設定",prob:"每剪一支影片，都要重新調整字幕和字卡，花了不少時間",who:"官方課程團隊",
+  note:"我用 Claude Code 把字幕與字卡的設定整理成可重複使用的格式。以 5 分鐘的錄播教學影片為例，後製時間從 7.5 小時縮短到 2 小時"},
+ {short:"會議記錄",ico:"note",cat:"flow",type:"網頁工具",status:"trial",ai:["Claude"],i1:"note",i2:"list",from:"關鍵字",to:"會議記錄",
+  title:"開會時隨手記，AI 整理成會議記錄",prob:"邊聽邊打又要排版，後續要追的事常常漏記",who:"輪流做會議記錄的同仁",
+  note:"我讓記錄人先記下討論重點，再由 AI 整理會議記錄，將需要追蹤的事項單獨列出，方便會後逐項核對"},
+ {short:"呼吸器判斷",ico:"branch",cat:"lookup",type:"網頁工具",status:"live",ai:["Gemini"],i1:"branch",i2:"check",from:"一步步點選",to:"處理方式",
+  title:"呼吸器問題一步步判斷",prob:"門市遇到呼吸器問題，不知道怎麼判斷、要轉給誰處理",who:"門市同仁",
+  note:"我把門市常見的問題整理成一連串選項，讓同事依現場情況一步步查詢，找到處理方式或需要聯繫的窗口"},
+ {short:"影片審閱",ico:"films",cat:"lookup",type:"網頁工具",status:"live",ai:["Codex"],i1:"films",i2:"layers",from:"看影片、記意見",to:"後台看進度",
+  title:"活動影片審閱，從看片到追進度",prob:"影片多、版本多，修改意見散在訊息裡，常搞不清楚要看哪一版、改到哪裡",who:"活動籌備小組、影片審閱主管",
+  note:"我把影片版本、審閱意見和進度放在同一個頁面，方便籌備同仁確認主管看的是哪一版，還有哪些地方要改"},
+ {short:"AI 新聞",ico:"slides",cat:"auto",type:"自動排程",status:"live",ai:["Claude"],i1:"clock",i2:"slides",from:"每天自動",to:"AI 新聞簡報",
+  title:"每天早上自動產出 AI 新聞簡報",prob:"想跟上 AI 的新消息，但沒時間自己找、自己整理",who:"想了解 AI 新知的同仁、課程學員",
+  note:"我把蒐集 AI 新聞和製作簡報的工作排在每天早上，讓同事和學員可以先看重點，再挑感興趣的主題深入了解"},
+ {short:"需求篩選",ico:"chat",cat:"auto",type:"自動排程",status:"trial",ai:["Claude"],i1:"chat",i2:"people",from:"社群貼文",to:"待確認清單",
+  title:"從 Threads 找出正在評估手術的討論",prob:"Threads 貼文太多，很難找到哪些人正在評估近視雷射",who:"行銷團隊",
+  note:"有人追問術式，可能只是好奇。我調整搜尋關鍵字與分類條件，讓 Claude 每天唯讀搜尋。10 個執行日共收錄 77 筆討論，其中 24 筆由 AI 初判有明確需求，回覆前須由人確認"}
+];
+const K='stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+const F='fill="var(--card)"',B='fill="var(--blue)"',G='fill="var(--g2)"',GL='stroke="var(--g1)" stroke-width="2" stroke-linecap="round"';
+const IC={
+ doc:`<rect x="14" y="6" width="36" height="52" rx="4" ${F} ${K}/><line x1="22" y1="20" x2="42" y2="20" ${GL}/><line x1="22" y1="28" x2="42" y2="28" ${GL}/><line x1="22" y1="36" x2="34" y2="36" ${GL}/><rect x="22" y="44" width="12" height="6" rx="1.5" ${B}/>`,
+ table:`<rect x="6" y="12" width="52" height="40" rx="4" ${F} ${K}/><rect x="8" y="14" width="15" height="11" rx="1" ${B}/><line x1="24" y1="12" x2="24" y2="52" ${K}/><line x1="41" y1="12" x2="41" y2="52" ${K}/><line x1="6" y1="26" x2="58" y2="26" ${K}/><line x1="6" y1="39" x2="58" y2="39" ${K}/>`,
+ note:`<rect x="8" y="10" width="36" height="46" rx="4" ${F} ${K}/><path d="M15 22c4-3 8 3 12 0s8 3 12 0" fill="none" ${GL}/><path d="M15 31c4-3 8 3 12 0" fill="none" ${GL}/><path d="M15 40c4-3 6 2 9 0" fill="none" ${GL}/><path d="M42 44l14-26 5 3-14 26-6 2z" ${B} ${K}/>`,
+ list:`<rect x="12" y="6" width="40" height="52" rx="4" ${F} ${K}/><rect x="19" y="16" width="7" height="7" rx="1.5" ${B}/><line x1="31" y1="19.5" x2="45" y2="19.5" ${GL}/><rect x="19" y="29" width="7" height="7" rx="1.5" fill="none" ${K}/><line x1="31" y1="32.5" x2="45" y2="32.5" ${GL}/><rect x="19" y="42" width="7" height="7" rx="1.5" fill="none" ${K}/><line x1="31" y1="45.5" x2="41" y2="45.5" ${GL}/>`,
+ kanban:`<rect x="5" y="10" width="54" height="44" rx="4" ${F} ${K}/><line x1="23" y1="10" x2="23" y2="54" ${K}/><line x1="41" y1="10" x2="41" y2="54" ${K}/><rect x="9" y="16" width="10" height="8" rx="1.5" ${G}/><rect x="9" y="28" width="10" height="8" rx="1.5" ${G}/><rect x="27" y="16" width="10" height="8" rx="1.5" ${B}/><rect x="45" y="16" width="10" height="8" rx="1.5" ${G}/>`,
+ chart:`<line x1="10" y1="54" x2="56" y2="54" ${K}/><line x1="10" y1="10" x2="10" y2="54" ${K}/><rect x="16" y="34" width="9" height="20" rx="1.5" ${F} ${K}/><rect x="30" y="24" width="9" height="30" rx="1.5" ${F} ${K}/><rect x="44" y="14" width="9" height="40" rx="1.5" ${B}/>`,
+ branch:`<line x1="32" y1="14" x2="16" y2="32" ${K}/><line x1="32" y1="14" x2="48" y2="32" ${K}/><line x1="48" y1="32" x2="38" y2="50" ${K}/><line x1="48" y1="32" x2="56" y2="50" ${GL}/><circle cx="32" cy="12" r="6" ${F} ${K}/><circle cx="16" cy="34" r="6" ${F} ${GL}/><circle cx="48" cy="32" r="6" ${F} ${K}/><circle cx="56" cy="52" r="5" ${F} ${GL}/><circle cx="36" cy="52" r="7" ${B}/>`,
+ check:`<circle cx="32" cy="32" r="24" ${F} ${K}/><circle cx="32" cy="32" r="17" ${B}/><path d="M24 32.5l5.5 5.5L41 26.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+ films:`<rect x="14" y="8" width="40" height="28" rx="4" ${G}/><rect x="10" y="14" width="40" height="28" rx="4" ${G}/><rect x="6" y="22" width="44" height="32" rx="4" ${F} ${K}/><path d="M23 30v16l13-8z" ${B}/>`,
+ layers:`<rect x="16" y="6" width="34" height="22" rx="3" ${F} ${GL}/><rect x="12" y="20" width="38" height="22" rx="3" ${F} ${GL}/><rect x="8" y="34" width="42" height="24" rx="3" ${F} ${K}/><circle cx="50" cy="40" r="9" ${B}/><path d="M45.5 40l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+ wallet:`<rect x="6" y="16" width="48" height="36" rx="5" ${F} ${K}/><path d="M12 16l26-8 4 8" fill="none" ${K}/><rect x="38" y="28" width="20" height="12" rx="3" ${F} ${K}/><circle cx="45" cy="34" r="3" ${B}/>`,
+ calc:`<rect x="12" y="6" width="40" height="52" rx="5" ${F} ${K}/><rect x="18" y="12" width="28" height="10" rx="2" ${G}/><circle cx="22" cy="31" r="3" ${G}/><circle cx="32" cy="31" r="3" ${G}/><circle cx="42" cy="31" r="3" ${G}/><circle cx="22" cy="41" r="3" ${G}/><circle cx="32" cy="41" r="3" ${G}/><circle cx="42" cy="41" r="3" ${G}/><rect x="18" y="47" width="28" height="6" rx="3" ${B}/>`,
+ clock:`<circle cx="32" cy="32" r="25" ${F} ${K}/><line x1="32" y1="32" x2="32" y2="17" ${K}/><line x1="32" y1="32" x2="43" y2="38" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="2.5" ${B}/>`,
+ slides:`<rect x="6" y="8" width="52" height="36" rx="4" ${F} ${K}/><line x1="32" y1="44" x2="32" y2="54" ${K}/><line x1="22" y1="56" x2="42" y2="56" ${K}/><line x1="14" y1="18" x2="34" y2="18" ${GL}/><line x1="14" y1="26" x2="28" y2="26" ${GL}/><rect x="40" y="24" width="5" height="12" rx="1" ${G}/><rect x="47" y="18" width="5" height="18" rx="1" ${B}/>`,
+ chat:`<path d="M6 14a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H18l-8 7v-7a6 6 0 0 1-4-6z" ${F} ${K}/><path d="M24 36a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v10a6 6 0 0 1-4 5.7V58l-7-6H30a6 6 0 0 1-6-6z" ${B}/><line x1="13" y1="17" x2="34" y2="17" ${GL}/><line x1="13" y1="24" x2="27" y2="24" ${GL}/>`,
+ people:`<rect x="8" y="6" width="48" height="52" rx="5" ${F} ${K}/><circle cx="19" cy="19" r="5" ${B}/><line x1="29" y1="19" x2="48" y2="19" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round"/><circle cx="19" cy="33" r="5" ${G}/><line x1="29" y1="33" x2="46" y2="33" ${GL}/><circle cx="19" cy="47" r="5" ${G}/><line x1="29" y1="47" x2="42" y2="47" ${GL}/>`
+};
+const svg=(k,label)=>`<svg class="ic" viewBox="0 0 64 64" role="img" aria-label="${label}">${IC[k]}</svg>`;
+const ARROW='<svg class="ar" viewBox="0 0 40 14" aria-hidden="true"><line x1="2" y1="7" x2="34" y2="7" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round"/><path d="M29 2l6 5-6 5" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c) e.className=c;if(x!=null) e.textContent=x;return e;};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+
+const ZS=[0.9,1,1.1,1.2,1.35,1.5];let zi=1;
+const setZ=i=>{zi=Math.max(0,Math.min(ZS.length-1,i));document.documentElement.style.setProperty("--z",ZS[zi]);$("zLb").textContent=Math.round(ZS[zi]*100)+"%";$("zDn").disabled=zi===0;$("zUp").disabled=zi===ZS.length-1;store.set("home-z",zi);};
+$("zDn").addEventListener("click",()=>setZ(zi-1));$("zUp").addEventListener("click",()=>setZ(zi+1));$("zLb").addEventListener("click",()=>setZ(1));
+setZ(store.get("home-z",1));
+const aaB=$("aaBtn"),aaP=$("aaPop");
+aaB.addEventListener("click",e=>{e.stopPropagation();const o=aaP.hidden;aaP.hidden=!o;aaB.setAttribute("aria-expanded",o?"true":"false");});
+document.addEventListener("click",e=>{if(!aaP.hidden&&!e.target.closest(".aa")){aaP.hidden=true;aaB.setAttribute("aria-expanded","false");}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!aaP.hidden){aaP.hidden=true;aaB.setAttribute("aria-expanded","false");aaB.focus();}});
+
+const cats=CATS.map(c=>({...c,list:ITEMS.filter(i=>i.cat===c.id)})).filter(c=>c.list.length);
+ITEMS.forEach((it,i)=>it.id="case-"+(i+1));
+
+const menu=$("menu"),aa=menu.querySelector(".aa");
+cats.forEach(c=>{const a=el("a",null,c.name);a.href="#"+c.id;menu.insertBefore(a,aa);});
+
+const lu=$("lineup");
+if(cats.reduce((n,c)=>n+Math.min(c.list.length,MAXICON),0)>10) MAXICON=2;
+lu.style.gridTemplateColumns=cats.map(c=>Math.min(c.list.length,MAXICON)+"fr").join(" ");
+const go=(id,flash)=>{const t=$(id);if(!t) return;t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center",inline:"start"});if(flash){t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1600);}};
+cats.forEach(c=>{
+  const g=el("div","grp");
+  const ca=el("a",null,c.name);ca.href="#"+c.id;g.appendChild(ca);
+  const ic=el("div","icons");
+  const show=c.list.length>MAXICON?c.list.slice(0,MAXICON-1):c.list;
+  show.forEach(it=>{
+    const a=el("a","ico");a.href="#"+it.id;
+    const tl=el("span","tl");tl.innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true">${IC[it.ico]}</svg>`;a.appendChild(tl);
+    a.appendChild(el("b",null,it.short));a.appendChild(el("small",null,STATUS[it.status]));
+    a.addEventListener("click",e=>{e.preventDefault();go(it.id,true);});
+    ic.appendChild(a);
+  });
+  if(c.list.length>MAXICON){
+    const a=el("a","ico more");a.href="#"+c.id;
+    a.appendChild(el("span","tl","+"+(c.list.length-show.length)));a.appendChild(el("b",null,"看全部"));a.appendChild(el("small",null,c.name));
+    ic.appendChild(a);
+  }
+  g.appendChild(ic);lu.appendChild(g);
+});
+
+const main=$("secs");
+cats.forEach(c=>{
+  const sec=el("section","sec");sec.id=c.id;
+  const sh=el("div","wrap sh");sh.appendChild(el("h2",null,c.name));sh.appendChild(el("p",null,c.q));sec.appendChild(sh);
+  const sc=el("div","scroller");sc.setAttribute("aria-label",c.name+"的案例");
+  c.list.forEach(it=>{
+    const t=el("article","card");t.id=it.id;t.tabIndex=-1;
+    const th=el("div","thumb");th.innerHTML=svg(it.i1,it.from)+ARROW+svg(it.i2,it.to);t.appendChild(th);
+    const b=el("div","body");
+    const tg=el("div","tags");tg.appendChild(el("span","ty",it.type));tg.appendChild(el("span","st "+it.status,STATUS[it.status]));it.ai.forEach(a=>tg.appendChild(el("span","ai",a)));b.appendChild(tg);
+    b.appendChild(el("h3",null,it.title));
+    b.appendChild(el("p","prob",it.prob));
+    b.appendChild(el("div","who","給 "+it.who));
+    const d=el("details","story");d.appendChild(el("summary",null,"看我怎麼做"));d.appendChild(el("p",null,it.note));b.appendChild(d);
+    t.appendChild(b);sc.appendChild(t);
+  });
+  sec.appendChild(sc);
+  const ctl=el("div","wrap ctl");
+  const pv=el("button",null,"‹");pv.type="button";pv.setAttribute("aria-label","上一張");
+  const nx=el("button",null,"›");nx.type="button";nx.setAttribute("aria-label","下一張");
+  ctl.appendChild(pv);ctl.appendChild(nx);sec.appendChild(ctl);
+  const step=()=>{const f=sc.querySelector(".card");return f?f.getBoundingClientRect().width+20:300;};
+  pv.addEventListener("click",()=>sc.scrollBy({left:-step(),behavior:"smooth"}));
+  nx.addEventListener("click",()=>sc.scrollBy({left:step(),behavior:"smooth"}));
+  const upd=()=>{const over=sc.scrollWidth>sc.clientWidth+2;ctl.hidden=!over;pv.disabled=sc.scrollLeft<4;nx.disabled=sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4;};
+  sc.addEventListener("scroll",upd,{passive:true});new ResizeObserver(upd).observe(sc);upd();
+  sc.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();nx.click();}if(e.key==="ArrowLeft"){e.preventDefault();pv.click();}});
+  main.appendChild(sec);
+});
+
+const links=[...menu.querySelectorAll(":scope>a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting) links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));});},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section.sec").forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
