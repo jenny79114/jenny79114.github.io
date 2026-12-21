@@ -133,7 +133,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:calc(12px*va
 .by{margin-top:14px;gap:4px}.by .bt{white-space:normal;text-indent:-1em}
 .hint{margin:18px 0 6px;font-size:calc(14px*var(--z))}
 #lineup{display:block}.grp,.grp+.grp{display:flex;flex-direction:row;gap:6px;padding:10px 0;border:0;border-top:1px solid var(--line)}
-.grp>a{font-size:calc(14px * var(--z));padding:0 8px;flex:none}
+.grp>a{font-size:calc(14px * var(--z));padding:0 6px;flex:none;width:calc(5em + 16px)}
 .icons{gap:4px;flex:1;justify-content:flex-start}
 .ico{width:calc((100% - 8px)/3);gap:4px}.ico b{white-space:normal;font-size:calc(13px*var(--z))}
 .ico small,.pts{display:none}.ico .tl{width:44px;height:44px;border-radius:12px}.ico .tl svg{width:30px;height:30px}
@@ -223,7 +223,7 @@ if(cats.reduce((n,c)=>n+Math.min(c.list.length,MAXICON),0)>10) MAXICON=2;
 lu.style.gridTemplateColumns=cats.map(c=>Math.min(c.list.length,MAXICON)+"fr").join(" ");
 cats.forEach(c=>{
   const g=el("div","grp");
-  const ca=el("a",null,c.name+" ↓");ca.href="#"+c.id;g.appendChild(ca);
+  const ca=el("a",null,c.name);ca.href="#"+c.id;g.appendChild(ca);
   const ic=el("div","icons");
   const show=c.list.length>MAXICON?c.list.slice(0,MAXICON-1):c.list;
   show.forEach(it=>{
