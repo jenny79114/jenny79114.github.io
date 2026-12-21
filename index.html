@@ -9,7 +9,7 @@
 :root{--z:1;color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--top:light-dark(#fff,#0a0a0a);--thumb:light-dark(#f0f6ff,#15202e);--tilebd:light-dark(#d6e6fa,#26364c);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989d);--line:light-dark(#d2d2d7,#424245);--blue:light-dark(#0071e3,#2997ff);--btint:light-dark(#f0f6ff,#15202e);--g1:light-dark(#86868b,#8e8e93);--g2:light-dark(#e8e8ed,#3a3a3c);--nav:light-dark(rgba(255,255,255,.86),rgba(22,22,23,.86))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:72px;scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:calc(17px*var(--z))/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Microsoft JhengHei","Noto Sans TC","Segoe UI",sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .wrap{width:min(980px,calc(100% - 44px));margin-left:auto;margin-right:auto}
 a{color:inherit}
@@ -77,7 +77,7 @@ button{font:inherit;letter-spacing:inherit}
 <div class="wrap hero">
 <h1>用 AI 優化工作流程<br><span>從最花時間的那一步開始</span></h1>
 <div class="by"><span class="av" aria-hidden="true">J</span><span><b>Jenny</b><span class="bt">　記錄我用 AI 解決工作問題的案例</span></span></div>
-<div class="lineup" id="lineup" aria-label="案例總覽"></div>
+<p class="hint">點選分類跳到該區，或點圖示直接看案例</p><div class="lineup" id="lineup" aria-label="案例總覽"></div>
 <div class="pts"><span>需求訪談</span><span>工具開發與試用</span><span class="ais">Claude・Gemini・Codex</span></div>
 </div>
 </header>
@@ -117,26 +117,32 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:calc(12px*va
 </style>
 <main id="secs"></main>
 <style>
-.mobileCases{display:none}
-@media(max-width:760px){
-.hero{padding-top:32px}.hero h1{font-size:calc(min(7.1vw,32px)*var(--z));line-height:1.25}
-.by{margin:16px auto 24px;gap:5px}.by .bt{white-space:normal;text-indent:-1em}
-#lineup,.pts,.sec .ctl{display:none!important}
-.mobileCases{display:block;text-align:left;padding-bottom:12px}
-.mobileCases h2{margin:0 0 12px;font-size:calc(16px*var(--z));font-weight:600}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.choices button{cursor:pointer;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--bg);color:var(--ink);border-radius:13px;min-height:46px;padding:8px 11px;display:flex;align-items:center;justify-content:space-between;font-size:calc(15px*var(--z))}
-.choices button:first-child{grid-column:1/-1}
-.choices button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
-.choices small{font-size:.85em;opacity:.8}
-.sec{padding-top:24px}.sec.filtered{display:none}
-.sh h2{font-size:calc(23px*var(--z))}.sh p{font-size:calc(16px*var(--z));margin-top:6px;text-wrap:initial}
-.scroller{display:grid;grid-template-columns:1fr;overflow:visible;padding:16px 22px;gap:18px}
-.thumb{height:132px;gap:10px}.thumb svg.ic{width:72px;height:72px}.body{padding:20px}
+.hero{padding-top:42px}.hero h1{line-height:1.16}
+.hint{margin:30px 0 10px;font-size:calc(15px * var(--z));color:var(--mute)}
+#lineup{margin-top:0}.grp>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;color:var(--blue);background:var(--btint);border-radius:22px}
+.grp{gap:12px}.pts{margin-top:24px;padding:14px 0}
+.sec{padding:0;margin:34px auto 0}.sec:last-of-type{padding-bottom:32px}
+.scroller{width:min(980px,calc(100% - 44px));margin:18px auto 0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:0;overflow:visible;scroll-snap-type:none;align-items:start}
+.card:target{outline:2px solid var(--blue);outline-offset:3px}
+.sec:target h2{color:var(--blue)}
+.card:only-child{flex-direction:row}.card:only-child .thumb{width:36%;height:auto}
+.thumb{height:155px;gap:10px}.body{padding:22px}.thumb svg.ic{width:70px;height:70px}
 .story summary{color:var(--blue)}
+@media(max-width:940px){
+.menu>a{display:none}.hero{padding-top:26px}.hero h1{font-size:calc(min(7vw,32px)*var(--z));line-height:1.25}
+.by{margin-top:14px;gap:4px}.by .bt{white-space:normal;text-indent:-1em}
+.hint{margin:18px 0 6px;font-size:calc(14px*var(--z))}
+#lineup{display:block}.grp,.grp+.grp{display:flex;flex-direction:row;gap:6px;padding:10px 0;border:0;border-top:1px solid var(--line)}
+.grp>a{font-size:calc(14px * var(--z));padding:0 8px;flex:none}
+.icons{gap:4px;flex:1;justify-content:flex-start}
+.ico{width:calc((100% - 8px)/3);gap:4px}.ico b{white-space:normal;font-size:calc(13px*var(--z))}
+.ico small,.pts{display:none}.ico .tl{width:44px;height:44px;border-radius:12px}.ico .tl svg{width:30px;height:30px}
+.sec{margin-top:24px}.sh h2{font-size:calc(24px*var(--z))}.sh p{font-size:calc(16px*var(--z));margin-top:6px}
+.scroller{grid-auto-flow:row;grid-template-columns:1fr;margin-top:14px}
+.card:only-child{flex-direction:column}.thumb,.card:only-child .thumb{width:100%;height:126px}
+.body{padding:20px}.brand{font-size:calc(18px*var(--z))}
 }
-</style>
-<footer><div class="wrap">Jenny 的 AI 實作紀錄　·　最後更新 2026/12/21</div></footer>
+</style><footer><div class="wrap"><a href="#top" style="float:right">回到頂端 ↑</a>Jenny 的 AI 實作紀錄　·　最後更新 2026/12/21</div></footer>
 
 <script>
 {
@@ -215,17 +221,16 @@ cats.forEach(c=>{const a=el("a",null,c.name);a.href="#"+c.id;menu.insertBefore(a
 const lu=$("lineup");
 if(cats.reduce((n,c)=>n+Math.min(c.list.length,MAXICON),0)>10) MAXICON=2;
 lu.style.gridTemplateColumns=cats.map(c=>Math.min(c.list.length,MAXICON)+"fr").join(" ");
-const go=(id,flash)=>{const t=$(id);if(!t) return;t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center",inline:"start"});if(flash){t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1600);}};
 cats.forEach(c=>{
   const g=el("div","grp");
-  const ca=el("a",null,c.name);ca.href="#"+c.id;g.appendChild(ca);
+  const ca=el("a",null,c.name+" ↓");ca.href="#"+c.id;g.appendChild(ca);
   const ic=el("div","icons");
   const show=c.list.length>MAXICON?c.list.slice(0,MAXICON-1):c.list;
   show.forEach(it=>{
     const a=el("a","ico");a.href="#"+it.id;
     const tl=el("span","tl");tl.innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true">${IC[it.ico]}</svg>`;a.appendChild(tl);
     a.appendChild(el("b",null,it.short));a.appendChild(el("small",null,STATUS[it.status]));
-    a.addEventListener("click",e=>{e.preventDefault();go(it.id,true);});
+
     ic.appendChild(a);
   });
   if(c.list.length>MAXICON){
@@ -253,49 +258,19 @@ cats.forEach(c=>{
     t.appendChild(b);sc.appendChild(t);
   });
   sec.appendChild(sc);
-  const ctl=el("div","wrap ctl");
-  const pv=el("button",null,"‹");pv.type="button";pv.setAttribute("aria-label","上一張");
-  const nx=el("button",null,"›");nx.type="button";nx.setAttribute("aria-label","下一張");
-  ctl.appendChild(pv);ctl.appendChild(nx);sec.appendChild(ctl);
-  const step=()=>{const f=sc.querySelector(".card");return f?f.getBoundingClientRect().width+20:300;};
-  pv.addEventListener("click",()=>sc.scrollBy({left:-step(),behavior:"smooth"}));
-  nx.addEventListener("click",()=>sc.scrollBy({left:step(),behavior:"smooth"}));
-  const upd=()=>{const over=sc.scrollWidth>sc.clientWidth+2;ctl.hidden=!over;pv.disabled=sc.scrollLeft<4;nx.disabled=sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4;};
-  sc.addEventListener("scroll",upd,{passive:true});new ResizeObserver(upd).observe(sc);upd();
-  sc.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();nx.click();}if(e.key==="ArrowLeft"){e.preventDefault();pv.click();}});
   main.appendChild(sec);
 });
 
-const panel=el("div","mobileCases");
-panel.appendChild(el("h2",null,"點選分類，查看下方案例"));
-const choices=el("div","choices");
-choices.setAttribute("role","group");
-choices.setAttribute("aria-label","篩選案例");
-panel.appendChild(choices);
-lu.before(panel);
-[{id:"all",name:"全部案例",list:ITEMS},...cats].forEach(c=>{
-  const btn=el("button",null,c.name);
-  btn.type="button";
-  btn.setAttribute("aria-pressed",String(c.id==="all"));
-  const count=el("small",null,c.list.length+" 件");
-  btn.appendChild(count);
-  choices.appendChild(btn);
-  btn.addEventListener("click",()=>{
-    for(const b of choices.children){
-      const active=b===btn;
-      b.setAttribute("aria-pressed",String(active));
-      const label=b.querySelector("small");
-      label.textContent=(active?"✓ ":"")+label.textContent.replace("✓ ","");
-    }
-    for(const section of main.children)
-      section.classList.toggle("filtered",c.id!=="all" && c.id!==section.id);
-  });
-});
-choices.firstChild.querySelector("small").prepend("✓ ");
+const nav=document.querySelector(".nav");
 const links=[...menu.querySelectorAll(":scope>a")];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting) links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));});},{rootMargin:"-45% 0px -50% 0px"});
-document.querySelectorAll("section.sec").forEach(s=>io.observe(s));
+function syncNav(){
+  const top=nav.getBoundingClientRect().bottom+40;
+  let current=cats.filter(c=>$(c.id).getBoundingClientRect().top<=top).pop();
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)current=cats.at(-1);
+  links.forEach(a=>a.classList.toggle("on",a.hash==="#"+current?.id));
+}
+new ResizeObserver(()=>{document.documentElement.style.scrollPaddingTop=nav.offsetHeight+16+"px";syncNav()}).observe(nav);
+addEventListener("scroll",syncNav,{passive:true});
 }
 </script>
-</body>
-</html>
+</body></html>
