@@ -129,7 +129,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:calc(12px*va
 .thumb{height:155px;gap:10px}.body{padding:22px}.thumb svg.ic{width:70px;height:70px}
 .story summary{color:var(--blue)}
 .links{flex-wrap:wrap;gap:8px;margin-top:12px}.links a{padding:0 12px;min-height:44px}.links a::after{content:"↗";margin-left:5px}
-@media(min-width:941px){.card:not(:only-child) .who{margin-top:0}.card:not(:has(.links)) .body{padding-bottom:78px}}
+@media(min-width:941px){.card:not(:only-child) .who{margin-top:0}}
 @media(min-width:941px){
   .tags{align-content:flex-start}
   .tags span{padding-inline:6px}
@@ -155,7 +155,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:calc(12px*va
 {
 const CATS=[
  {id:"forms",name:"表單自動化",q:"原本要手打的資料，能不能自動產生？"},
- {id:"flow",name:"流程助手",q:"準備一堂課或整理一場會議，哪些步驟可以交給 AI？"},
+ {id:"flow",name:"流程助手",q:"怎麼把會議筆記整理成方便追蹤的待辦事項？"},
  {id:"lookup",name:"查詢追蹤",q:"資訊很多的時候，怎麼一眼找到答案？"},
  {id:"auto",name:"自動排程",q:"每天重複的事，能不能自己完成？"}];
 const STATUS={used:"實際應用",live:"已上線",trial:"試行中",proto:"原型"};
@@ -164,10 +164,6 @@ const ITEMS=[
  {short:"請款檔",links:[["開啟工具","https://claude.ai/artifact/7q3eVHc3is8f32VpifC5gg"],["案例簡報","https://claude.ai/artifact/BUaPEpBT2a95tiZF8toFtZ"]],ico:"table",cat:"forms",type:"網頁工具",status:"trial",ai:["Claude Code"],i1:"doc",i2:"table",from:"發票 PDF",to:"請款 Excel",
   title:"發票自動整理成請款檔",prob:"同事得逐張輸入發票，核對時還要從整批資料裡找出漏填的那一張",who:"行政同仁",
   note:"我用 Claude Code 做了請款工具，讓同事點選缺漏欄位就能跳到對應的發票，對照原圖補填。我用 44 張油資發票測試 Excel 匯出功能，另有同事用真實發票完成請款試用"},
- {short:"課程企劃",ico:"doc",cat:"flow",type:"104 高年級",status:"used",ai:["Claude Cowork"],i1:"note",i2:"doc",from:"市場需求",to:"課程企劃",title:"從學員想學的事，規劃一堂課",prob:"每次開新課，都得重新整理講師資料、課程規劃表和招生文案",who:"官方課程團隊",
-  note:"我在 104 高年級負責官方課程，從分析市場需求、邀約講師到直播和課後服務。我把企劃與文案的寫法整理成範本，用 AI 協助起草，再把檢查清單分享給團隊，準備時間從 11 天縮短到 5 天"},
- {short:"錄播教學",ico:"films",cat:"flow",type:"104 高年級",status:"used",ai:["Claude Code"],i1:"films",i2:"layers",from:"課程影片",to:"字幕與字卡",title:"讓下一支教學影片沿用字幕設定",prob:"每剪一支影片，都要重新調整字幕和字卡，花了不少時間",who:"官方課程團隊",
-  note:"我用 Claude Code 把字幕與字卡的設定整理成可重複使用的格式。以 5 分鐘的錄播教學影片為例，後製時間從 7.5 小時縮短到 2 小時"},
  {short:"會議記錄",links:[["開啟工具","https://claude.ai/artifact/2MDPedwBDbL5RWHTL3Hhkd"]],ico:"note",cat:"flow",type:"網頁工具",status:"trial",ai:["Claude"],i1:"note",i2:"list",from:"關鍵字",to:"會議記錄",
   title:"開會時隨手記，AI 整理成會議記錄",prob:"邊聽邊打又要排版，後續要追的事常常漏記",who:"輪流做會議記錄的同仁",
   note:"我讓記錄人先記下討論重點，再由 AI 整理會議記錄，將需要追蹤的事項單獨列出，方便會後逐項核對"},
@@ -177,7 +173,7 @@ const ITEMS=[
  {short:"影片審閱",links:[["開啟工具","https://clinico-40-hub.ruddypig6.chatgpt.site/"]],ico:"films",cat:"lookup",type:"網頁工具",status:"live",ai:["Codex"],i1:"films",i2:"layers",from:"看影片、記意見",to:"後台看進度",
   title:"活動影片審閱，從看片到追進度",prob:"影片多、版本多，修改意見散在訊息裡，常搞不清楚要看哪一版、改到哪裡",who:"活動籌備小組、影片審閱主管",
   note:"我把影片版本、審閱意見和進度放在同一個頁面，方便籌備同仁確認主管看的是哪一版，還有哪些地方要改"},
- {short:"AI 新聞",links:[["查看新聞簡報","https://drive.google.com/drive/folders/1dHC--34upbmO95jEt9HxxgTE6HnyBm1f?usp=drive_link"]],ico:"slides",cat:"auto",type:"自動排程",status:"live",ai:["Claude"],i1:"clock",i2:"slides",from:"每天自動",to:"AI 新聞簡報",
+ {short:"AI 新聞",links:[["案例簡報","https://drive.google.com/drive/folders/1dHC--34upbmO95jEt9HxxgTE6HnyBm1f?usp=drive_link"]],ico:"slides",cat:"auto",type:"自動排程",status:"live",ai:["Claude"],i1:"clock",i2:"slides",from:"每天自動",to:"AI 新聞簡報",
   title:"每天早上自動產出 AI 新聞簡報",prob:"想跟上 AI 的新消息，但沒時間自己找、自己整理",who:"想了解 AI 新知的同仁、課程學員",
   note:"我把蒐集 AI 新聞和製作簡報的工作排在每天早上，讓同事和學員可以先看重點，再挑感興趣的主題深入了解"},
  {short:"需求篩選",links:[["案例簡報","https://claude.ai/artifact/1ZAHMcwEQMS3MmL5a5975J"]],ico:"chat",cat:"auto",type:"自動排程",status:"trial",ai:["Claude"],i1:"chat",i2:"people",from:"社群貼文",to:"待確認清單",
@@ -220,7 +216,7 @@ document.addEventListener("click",e=>{if(!aaP.hidden&&!e.target.closest(".aa")){
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!aaP.hidden){aaP.hidden=true;aaB.setAttribute("aria-expanded","false");aaB.focus();}});
 
 const cats=CATS.map(c=>({...c,list:ITEMS.filter(i=>i.cat===c.id)})).filter(c=>c.list.length);
-ITEMS.forEach((it,i)=>it.id="case-"+(i+1));
+ITEMS.forEach((it,i)=>it.id="case-"+(i===0?1:i+3));
 
 const menu=$("menu"),aa=menu.querySelector(".aa");
 cats.forEach(c=>{const a=el("a",null,c.name);a.href="#"+c.id;menu.insertBefore(a,aa);});
