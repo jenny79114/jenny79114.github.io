@@ -68,3 +68,22 @@ html body .roles dd{font-size:17px!important}
 html body .tgl,html body .tagline{font-size:18px!important;font-weight:600;line-height:1.5;text-wrap:balance}
 }
 @media(max-width:760px){html body .roles dd{word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap}}
+html body:is(.home,.course,.study){background:#f3f8ff!important}
+html body nav{position:sticky!important;box-shadow:0 3px 16px #17283f06}
+html body nav a.jLogo{display:flex!important;align-items:center;gap:8px;font:700 19px/1.2 var(--type)!important;text-decoration:none;color:#17283f!important}
+.jLogo i{display:grid;place-items:center;width:32px;height:32px;background:#006add;color:white;border-radius:50%;font:700 18px var(--type)}
+.jLogo span{font:500 14px var(--type);color:#43536a;border-left:1px solid #cfdaea;padding-left:9px}
+html body.home header.top,html body.course header.top,html body.study section.hero{background:radial-gradient(ellipse 65% 435px at 50% 0,#dfedff,transparent),linear-gradient(#f5f9ff,#fff 550px)!important}
+html body:is(.home,.course,.study) footer{display:block!important;background:white!important;border-top:1px solid #dbe7f3;padding:28px max(var(--gap),50% - 557px)!important;text-align:center;color:#43536a;font:400 14px/1.6 var(--type)!important;margin:0;width:100%;max-width:none}
+html body .jFoot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
+html body .jFoot div{display:flex;gap:24px}
+html body footer .jFoot a{font:500 15px/1.6 var(--type)!important;color:#005dbf!important;text-decoration:none;padding:10px 0}
+.jFoot b{font-size:17px;color:#17283f}
+@media(max-width:760px){
+html body .jFoot{display:grid;grid-template-columns:1fr auto;text-align:left;gap:4px}
+.jFoot div{grid-row:2;grid-column:span 2}
+html body nav a.jLogo{font-size:17px!important;gap:6px}
+.jLogo i{width:28px;height:28px}
+}
+@media(max-width:370px){.jLogo span{display:none}}
+html body.study nav>a.jLogo:first-child{color:#17283f!important}

@@ -3,8 +3,84 @@
 *{box-sizing:border-box}body{margin:0;color:#17283f;font:18px/1.75 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif}a{color:#0068cf;text-decoration:none}nav,section,footer{padding-inline:max(6%,calc(50% - 557px))}nav,nav div,.row{display:flex;align-items:center;justify-content:space-between}nav{position:sticky;top:0;background:#fffffff7;z-index:5;border-bottom:1px solid #e6ebf1;height:66px;font-size:15px}nav div{gap:30px}nav div a{color:#43536a}section{scroll-margin-top:65px;padding-block:75px}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding-block:86px;background:linear-gradient(114deg,#fff 24%,#edf6ff)}small{font-size:15px;font-weight:600;color:#0068cf}h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,4.1vw,58px);line-height:1.23;letter-spacing:-.045em;margin:16px 0 22px}h1 span{color:#0071e3}p{color:#526277;max-width:44em}.hero p{max-width:26em}.action{display:inline-block;color:white;background:#0071e3;padding:10px 23px;border-radius:30px;font-weight:600;font-size:16px;margin-top:28px}.demo{border-radius:24px;background:white;box-shadow:0 14px 48px #18477417;border:1px solid #dae7f4;padding:24px 28px;font-size:16px}.row img{width:55px;margin-right:12px}.row div{flex:1}.row b{display:block;font-size:20px}.row small{font-size:14px;color:#687c91}.status{font-size:14px;border-radius:18px;padding:4px 13px;color:#975200;background:#fff3dc}.person{display:grid;grid-template-columns:1fr 1fr 1fr;padding:15px 0;border-top:1px solid #e8edf3;align-items:center}.person span:last-child{text-align:right}.person span:nth-child(2){text-align:center}.muted{color:#63748c}.ok{color:#087657}.info{margin-top:5px;background:#eff6ff;padding:14px 17px;border-radius:14px;color:#174879;line-height:1.65}h2{font-size:36px;line-height:1.4;letter-spacing:-.025em;margin:9px 0 15px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:35px}.cols img{width:68px;height:68px}h3{font-size:22px;margin:5px 0}.cols p{font-size:17px}.tone{background:#f5f8fc}.sample{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.screen{background:linear-gradient(140deg,#143c64,#071a34);border-radius:20px;padding:26px;color:white;font-size:15px}.screen b{display:block;text-align:center;font-size:25px;padding:45px 0}.rail{height:5px;border-radius:5px;background:linear-gradient(90deg,#ffd786 37%,#ffffff50 37%);margin-bottom:9px}button{color:#0071e3;background:white;border:1px solid #bbd2ea;border-radius:40px;padding:9px 17px;font:inherit;font-size:15px;margin:18px 7px 15px 0;cursor:pointer}button[aria-pressed=true]{background:#0071e3;color:white;border-color:#0071e3}footer{padding-block:32px}summary{cursor:pointer;font-weight:600;padding:18px 0}details{border-bottom:1px solid #dae5ef}details p{padding-bottom:20px}
 @media(max-width:800px){nav{height:54px;font-size:14px}nav div{gap:11px;font-size:13px}nav{padding-inline:3%}.hero p br{display:none}@media(max-width:370px){nav{flex-wrap:wrap;height:auto;justify-content:center;gap:3px 20px;padding-block:5px}}.hero,.sample,.cols{grid-template-columns:1fr;gap:30px}section,.hero{padding-block:38px}body{font-size:16px}h1{font-size:clamp(30px,8.9vw,43px);margin:12px 0 16px}h2{font-size:26px}.action{margin-top:18px}.demo{padding:16px 18px;font-size:14px}.row b{font-size:17px}.row img{width:43px;margin-right:6px}.person{padding:12px 0}.cols{margin-top:23px}.cols img{float:left;width:51px;height:51px;margin-right:12px}.cols p{margin-left:63px;font-size:16px}h3{font-size:19px;margin-top:0}.screen b{font-size:19px}small{font-size:14px}}
 </style><link rel="stylesheet" href="vr-case.css"><style>@media(min-width:981px){#files>div{grid-template-columns:repeat(4,1fr)}}</style>
-<body class="study"><nav><a href="./#case-6">← 回作品集</a><button id="menu" aria-expanded="false" aria-controls="links">章節選單</button><div id="links"><a href="#intro">平台介紹</a><a href="#challenge">專案背景</a><a href="#process">專案規劃</a><a href="#design">功能規格</a><a href="#review">操作體驗</a><a href="#test">測試改善</a><a href="#result">延伸應用</a></div></nav><section class="hero" id="intro"><div><small>01　平台介紹</small><h1>影片確認中心</h1><strong class="tagline">集中管理影片版本、修改意見與定案進度</strong><dl class="roles"><dt>主管</dt><dd>看影片時暫停留言，<wbr>確認修改後的版本</dd><dt>剪輯人員</dt><dd>點留言時間<wbr>回到對應畫面，<wbr>逐項修改</dd><dt>統籌窗口</dt><dd>追蹤誰已確認哪一版，<wbr>核對後定案交付</dd></dl><a class="action" href="#design">查看前後台功能　↓</a></div>
-<figure><button class="enlarge"><img src="vr-ui-front.svg" alt="影片確認中心前台，依封面、片名和版本選擇影片"></button><figcaption>影片確認中心　·　前台示意圖</figcaption></figure></section>
+<body class="study"><nav><a href="./#case-6">← 回作品集</a><button id="menu" aria-expanded="false" aria-controls="links">章節選單</button><div id="links"><a href="#intro">平台介紹</a><a href="#challenge">專案背景</a><a href="#process">專案規劃</a><a href="#design">功能規格</a><a href="#review">操作體驗</a><a href="#test">測試改善</a><a href="#result">延伸應用</a></div></nav><section class="hero" id="intro"><div><small>01　平台介紹</small><h1>影片確認中心</h1><strong class="tagline">集中管理影片版本、修改意見與定案進度</strong><dl class="roles"><dt>審核人員</dt><dd>看影片時暫停留言，<wbr>確認修改後的版本</dd><dt>剪輯人員</dt><dd>點留言時間<wbr>回到對應畫面，<wbr>逐項修改</dd><dt>統籌窗口</dt><dd>追蹤誰已確認哪一版，<wbr>核對後定案交付</dd></dl><a class="action" href="#design">查看前後台功能　↓</a></div>
+<figure id="rv">
+<style>
+#rv{min-width:0;margin:0}
+#rv .panel{padding:16px;background:white;border:1px solid #d7e5f6;border-radius:24px;box-shadow:0 17px 45px #17488615;font:500 15px/1.5 var(--type);color:#17283f;text-align:left}
+#rv .line{display:flex;align-items:center;gap:9px}
+#rv .push{margin-left:auto}
+#rv button{display:inline-flex;align-items:center;justify-content:center;width:auto;background:none;box-shadow:none;border:none;border-radius:12px;padding:0;margin:0;color:#0064c9;cursor:pointer;font:600 14px var(--type);min-height:36px}
+#rv button:hover{background:#e4f1ff}
+#rv b{font-weight:650}
+#rv .tag{background:#eaf4ff;color:#005dbc;border-radius:8px;padding:2px 8px;font-size:13px}
+#rv .scene{border-radius:15px;overflow:hidden;margin-top:9px;position:relative;background:#173e6b}
+#rv svg{width:100%;display:block}
+#rv .controls{position:absolute;bottom:0;left:0;right:0;color:white;padding:8px 12px;background:linear-gradient(transparent,#092348ba);font:500 13px var(--type);font-variant-numeric:tabular-nums}
+#rv #playSample{width:36px;background:#ffffff30;border-radius:50%;color:white}
+#rv .railDemo{position:relative;height:46px;margin:0 6px}
+#rv input{width:100%;height:38px;position:absolute;top:4px;margin:0;accent-color:#006edc;cursor:pointer}
+#rv .railDemo button{position:absolute;top:0;transform:translateX(-50%);width:34px;height:46px}
+#rv .railDemo button:after{content:'';background:#fff;border:2px solid #0071e3;border-radius:50%;width:9px;height:9px}
+#rv .railDemo button[aria-pressed=true]:after{background:#0071e3;border-color:white;box-shadow:0 0 0 2px #0071e3}
+#rv .note{background:#eff6ff;border-radius:14px;padding:12px 14px;min-height:80px}
+#rv #stamp{font-variant-numeric:tabular-nums}
+#rv #approve{background:#0068d5;color:white;padding:0 15px;min-height:41px;border-radius:24px}
+#rv #approve[aria-pressed=true]{background:#e5f6ed;color:#086447}
+#rv .last{margin-top:13px;font-size:14px;color:#43536a}
+#rv dialog{padding:0;border:none;border-radius:24px;width:min(92vw,790px);max-height:94dvh}
+#rv dialog::backdrop{background:#071d39a8}
+#rv figcaption{font-size:14px;color:#526880;margin-top:10px}
+@media(max-width:500px){#rv .panel{padding:11px}#rv .last{font-size:13px}#rv #approve{padding:0 12px}#rv .line{gap:6px}}
+</style>
+<div class="panel">
+<div class="line"><b>活動精華影片</b><span class="tag">V3</span><button type="button" class="push" id="expandSample">放大查看 ↗</button></div>
+<div class="scene">
+<svg viewBox="0 0 600 295" role="img" aria-label="影片剪輯示意，播放時依序顯示場記板、播放與確認圖示">
+<defs>
+<linearGradient id="screenBlue" x2="1" y2="1"><stop stop-color="#184486"/><stop offset="1" stop-color="#071f48"/></linearGradient>
+<linearGradient id="frameBlue" x2=".9" y2="1"><stop stop-color="#53baff"/><stop offset="1" stop-color="#0461de"/></linearGradient>
+<pattern id="holes" width="26" height="14" patternUnits="userSpaceOnUse"><rect x="5" y="3" width="15" height="8" rx="2.5" fill="#a9ceff" opacity=".55"/></pattern>
+<g id="tileRv"><rect x="-109" y="-65" width="218" height="130" rx="14" fill="url(#frameBlue)"/></g>
+</defs>
+<rect width="600" height="295" fill="url(#screenBlue)"/>
+<g id="reelRv" transform="translate(300 126)">
+<path fill="url(#holes)" d="M-880 -84H880V-70H-880ZM-880 70H880V84H-880Z"/>
+<use href="#tileRv" x="-468" opacity=".24"/><use href="#tileRv" x="468" opacity=".24"/>
+<g id="cutRv" transform="translate(-234)" opacity=".35"><use href="#tileRv"/><g stroke="white" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="-39" y="-12" width="78" height="49" rx="6"/><path d="M-39 4H39M-38 -12l-4 -15 74 -17 4 15zM-22 -30l12 11M2 -36l12 11M-17 20h34"/></g></g>
+<g id="watchRv"><use href="#tileRv"/><circle r="42" fill="white"/><path d="M-11 -18Q-11 -24 -5 -21L23 -4Q29 0 23 4L-5 21Q-11 24 -11 18Z" fill="#0875e1"/></g>
+<g id="doneRv" transform="translate(234)" opacity=".35"><use href="#tileRv"/><circle r="40" fill="white"/><path d="M-19 1l13 13 26 -29" stroke="#0875e1" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>
+<div class="controls line"><button id="playSample" aria-label="播放示意">▶</button><span id="clockSample">00:12 / 01:00</span><span class="push">示意影片</span></div>
+</div>
+<div class="railDemo"><input type="range" min="0" max="60" value="12" aria-label="示意影片進度"></div>
+<div class="note"><div class="line"><b id="authorSample">行銷主管</b><button id="stamp">00:12</button><span class="push" id="countSample">1 / 3</span></div><div id="commentSample">播放圖示多停留兩秒</div></div>
+<div class="line last"><span id="sampleState" role="status">等待主管確認</span><button class="push" aria-pressed="false" id="approve">主管確認</button></div>
+</div><dialog aria-label="影片審核示意"></dialog>
+<figcaption>點選時間軸上的圓點查看留言，試按確認不會送出資料</figcaption>
+<script>
+(()=>{
+const f=document.querySelector('#rv'),q=s=>f.querySelector(s),range=q('input'),play=q('#playSample'),notes=[[12,'行銷主管','播放圖示多停留兩秒'],[30,'活動主管','這段的畫格移動可以再慢一點'],[48,'行銷主管','片尾的勾選圖示再放大一點']],fmt=n=>n===60?'01:00':'00:'+String(n).padStart(2,'0')
+let timer,active=0
+function stop(){clearInterval(timer);timer=null;play.textContent='▶';play.ariaLabel='播放示意'}
+function seek(n){range.value=n;q('#clockSample').textContent=fmt(n)+' / 01:00';const frame=n<10?0:n<43?1:2
+q('#reelRv').setAttribute('transform','translate('+(300+(1-frame)*234+(12-n)*0.42)+' 126)')
+;['#cutRv','#watchRv','#doneRv'].forEach((id,i)=>q(id).setAttribute('opacity',i===frame?1:.32))
+active=n<30?0:n<48?1:2
+const [sec,name,msg]=notes[active];q('#authorSample').textContent=name;q('#stamp').textContent=fmt(sec);q('#commentSample').textContent=msg;q('#countSample').textContent=(active+1)+' / 3';f.querySelectorAll('.railDemo button').forEach((b,i)=>b.setAttribute('aria-pressed',i===active))}
+notes.forEach(([sec],i)=>{const b=document.createElement('button');b.style.left=sec/60*100+'%';b.ariaLabel='查看 '+fmt(sec)+' 留言';b.onclick=()=>{stop();seek(sec)};q('.railDemo').append(b)})
+range.oninput=()=>{stop();seek(+range.value)}
+q('#stamp').onclick=()=>{stop();seek(notes[active][0])}
+play.onclick=()=>{if(timer)return stop();if(+range.value===60)seek(0);play.textContent='Ⅱ';play.ariaLabel='暫停示意';timer=setInterval(()=>{seek(+range.value+1);if(+range.value===60)stop()},1000)}
+q('#approve').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'取消確認':'主管確認';q('#sampleState').textContent=on?'已確認 V3（示意）':'等待主管確認'}
+const dlg=q('dialog'),panel=q('.panel'),zoom=q('#expandSample')
+zoom.onclick=()=>{if(dlg.open)return dlg.close();dlg.append(panel);zoom.textContent='關閉大圖';dlg.showModal()}
+dlg.onclose=()=>{dlg.before(panel);zoom.textContent='放大查看 ↗';zoom.focus({preventScroll:true})}
+seek(12)
+})()
+</script></figure></section>
+
 <section id="challenge"><small>02　專案背景與痛點</small><h2>一人統籌 11 支活動影片，怎麼確認交付版本？</h2><p>各部門分別製作影片，每支影片又有不同主管要確認，交片前得先釐清三件事</p><div class="cols">
 <div><img src="vr-畫面定位.png" alt=""><h3>要改哪一幕？</h3><p>主管說「這裡的逗號拿掉」，剪輯人員需要知道是哪一句字幕</p></div>
 <div><img src="vr-版本比對.png" alt=""><h3>要改哪一版？</h3><p>剪輯人員已經交回新版，主管的留言卻可能還在說上一版</p></div>
