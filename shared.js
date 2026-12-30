@@ -18,7 +18,7 @@ if(c)logo.href='https://jenny79114.github.io/'
 const foot=document.querySelector('footer'),up=foot.querySelector('a[href="#top"],a[href="#intro"]'),back=foot.querySelector('a[href*="case-6"]')
 const row=document.createElement('div')
 row.className='jFoot'
-row.innerHTML='<b>Jenny　作品集</b><div><a href="https://jenny79114.github.io/">AI 實作</a><a href="https://jenny79114.github.io/course/">AI 製課</a><a href="https://jenny79114.github.io/video-review-case.html">影片案例</a></div>'
+row.innerHTML='<b>Jenny　作品集</b><div><a href="https://jenny79114.github.io/">AI 實作</a><a href="https://jenny79114.github.io/course/">AI 製課</a><a href="https://jenny79114.github.io/video-review-case.html">AI PM</a></div>'
 row.append(up)
 foot.replaceChildren(row)
 if(back)foot.append(back)
