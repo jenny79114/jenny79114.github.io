@@ -1,0 +1,70 @@
+:root:root{--ink:#17283f;--mute:#43536a!important;--blue:#0071e3;--bg:#f3f8ff;--top:#fff;--thumb:#eff6ff;--line:#dbe7f3;--nav:#fff;--type:-apple-system,system-ui,"SF Pro Text","PingFang TC","Microsoft JhengHei","Noto Sans TC","Segoe UI",sans-serif;--size:19px;--page:56px;--section:36px;--gap:22px;--bar:64px;--shadow:0 10px 32px #1847740c;color-scheme:only light}
+html body{font-family:var(--type);color:var(--ink);line-height:1.6;letter-spacing:0!important}
+body.home{background:var(--bg)}
+html body button,html body input{font-family:inherit}
+html body :is(.nav,nav){height:var(--bar);background:white!important;top:0!important;z-index:25;border-bottom:1px solid var(--line)!important}
+html body .nav .wrap{height:100%;padding:0;flex-wrap:nowrap}
+html body :is(.nav .wrap,.wrap.hero,.wrap.sh,.hr.wrap,.sh.wrap){width:min(1114px,100% - 2 * var(--gap))}
+html body.study :is(nav,section,footer){padding-inline:max(var(--gap),50% - 557px)}
+html body :is(.nav .brand,nav>a:first-child){font-size:18px!important;font-weight:600;color:var(--ink)!important;line-height:1.35;letter-spacing:0;white-space:nowrap}
+html body nav :is(.menu,#links)>a{font-size:15px!important;font-weight:500;line-height:1.4;color:var(--mute)!important}
+html body nav :is(.menu,#links)>a:is(.on,.current,[aria-current],:hover){color:#0065cc!important}
+html body :is(.hero,.top) h1,html body.course header.top h1{font-size:calc(var(--page) * var(--z,1))!important;font-weight:700!important;line-height:1.23!important;letter-spacing:-.02em!important;color:var(--ink);text-wrap:balance}
+html .home .hero h1 span,html body .tagline,html body .tgl{color:var(--blue)!important}
+body.home .top,body.course .top,body.study .hero{background:linear-gradient(160deg,white 45%,#f3f8ff)!important}
+html body :is(.sh,section) h2,html body .sh.sh h2{font-size:calc(var(--section) * var(--z,1))!important;font-weight:700!important;color:var(--ink);letter-spacing:0!important;line-height:1.36!important}
+html body :is(.card,.mb,.demo) h3,html body.study section>h3{font-size:calc(24px * var(--z,1))!important;font-weight:700!important;line-height:1.35!important;letter-spacing:0!important}
+html body :is(.card p:not(.who),.sh>p,.mb>p:not(.links),.cs p,section>p,.hero p,.roles dd){font-size:calc(var(--size) * var(--z,1))!important;line-height:1.6!important;color:var(--mute)!important}
+html body :is(.card,.demo,.main,.pan,figure button.enlarge,.box){border-radius:24px!important;box-shadow:var(--shadow)!important;border:1px solid var(--line)!important}
+html body :is(.links a,.cw a,.acts a,.action,a.pri){font-size:calc(16px * var(--z,1))!important;line-height:1.4!important;font-weight:600!important;border-radius:100px!important;min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:10px 19px!important}
+html body :is(.pri,.cw a,.acts a:not(.gh),.action){background:var(--blue)!important;color:white!important}
+html body :is(.pri,.cw a,.acts a:not(.gh),.action):hover{background:#005ebf!important}
+body .card .ty,body .card .ai{font-weight:500;font-size:15px!important}
+body .av{background:var(--blue)}
+body :focus-visible{outline:3px solid #1476cc;outline-offset:3px}
+body.home .hero{padding-top:56px}
+body.home .pts{margin-top:32px;padding-bottom:36px}
+body.home .sec{margin-top:48px}
+#homeMenu{display:none}
+body.course .tabs{top:var(--bar)}
+body.study #links{gap:16px}
+body.study nav>a:first-child{color:var(--blue)!important}
+@media(max-width:1100px){:root:root{--page:44px;--section:32px}body.study #links{gap:10px}html body.study nav #links>a{font-size:14px!important}}
+@media(max-width:940px){
+:root:root{--bar:54px;--size:18px;--gap:20px}
+body.home .nav .menu{gap:10px}
+body.home .nav .wrap{gap:4px}
+html body :is(#homeMenu,#chapters,nav #menu:not(.menu)){display:flex;gap:6px;align-items:center;border:0;background:white;color:#0064cb;font-size:15px;font-weight:600;padding:0 3px;min-height:44px;white-space:nowrap;cursor:pointer}
+#chapters:after{display:none}
+:is(#chapters,#homeMenu,#menu[aria-controls]):after{display:block;content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+:is(#chapters,#homeMenu,#menu[aria-controls])[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+body.home .menu>a,body.study nav #links{display:none}
+body.home .nav .wrap,body.home .menu{position:static}
+html body nav :is(#links.open,#chapters[aria-expanded=true]+.menu,.homeLinks.open){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:absolute;left:0;right:0;top:100%;padding:12px var(--gap);background:white;gap:8px;box-shadow:0 12px 24px #17365312;max-height:calc(100dvh - var(--bar));overflow:auto}
+html body nav :is(#links.open,#chapters[aria-expanded=true]+.menu,.homeLinks.open)>a{display:block!important;text-align:center;min-height:44px;padding:11px 2px!important;background:#f3f8ff;border-radius:12px;font-size:15px!important;color:var(--ink);font-weight:500}
+}
+.homeLinks{display:none}
+@media(max-width:760px){
+:root:root{--page:32px;--section:26px}
+html body :is(.wrap.hero,.wrap.sh,.nav .wrap,.hr.wrap){width:calc(100% - 2 * var(--gap))}
+body.home .hero{padding-top:32px}
+body.home .pts{padding-bottom:24px;margin-top:24px}
+body.home .sec{margin-top:28px}
+html body .sh>p{font-size:17px!important}
+body.home .hero h1 span{display:inline-block;font-size:min(8vw,1em)}
+body.home .hero h1{line-height:1.3!important}
+body.home .links a,html body .acts a{padding:9px 14px!important}
+html body.study .hero,html body.course header.top{padding-block:32px!important}
+html body .nav .brand{font-size:17px!important}
+}
+@media(max-width:370px){:root:root{--gap:14px}html body .nav .brand{font-size:15px!important}html body .links a,html body .acts a{padding:8px 10px!important;font-size:15px!important}}
+html body .roles dd{text-wrap:balance;word-break:normal;overflow-wrap:anywhere}
+html body .roles dt{font-weight:600;line-height:1.6}
+@media(max-width:760px){
+html body.course header.top .hr{padding-block:0!important}
+html body .roles dt{font-size:16px}
+html body .roles{gap:10px 12px;margin-block:22px}
+html body .roles dd{font-size:17px!important}
+html body .tgl,html body .tagline{font-size:18px!important;font-weight:600;line-height:1.5;text-wrap:balance}
+}
+@media(max-width:760px){html body .roles dd{word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap}}
