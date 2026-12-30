@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="color-scheme" content="only light"><style>:root{color-scheme:light;color-scheme:only light}</style><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>案例簡報</title>
+<link rel="stylesheet" href="player.css">
+<body><header><a id="back">← 回作品集</a><strong id="brand"></strong><aside><button id="full"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg><span>全螢幕</span></button></aside></header>
+<main><div id="stage"><img id="slide" draggable="false" alt=""><button id="exit" aria-label="退出全螢幕">×</button></div>
+<section><div class="controls"><button id="grid"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>縮圖總覽</button>
+<div class="flip"><button id="prev" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><output aria-live="polite"></output><button id="next" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+<button id="zoom"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>放大</button></div>
+<input type="range" min="1" value="1" aria-label="跳至指定頁">
+<article><small>本頁重點</small><h2></h2><p></p></article><div id="rail" role="group" aria-label="快速選頁"></div><footer>左右滑動投影片換頁，點縮圖可直接跳頁</footer></section></main>
+<dialog id="overview"><div class="bar"><b>縮圖總覽</b><button aria-label="關閉總覽">×</button></div><div id="thumbs"></div></dialog>
+<dialog id="detail"><div class="bar"><b>拖曳查看細節</b><button aria-label="關閉放大">×</button></div><div id="pan"><img alt=""></div></dialog>
+<script src="deck.js"></script><script src="player.js"></script></body></html>

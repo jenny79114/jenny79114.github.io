@@ -1,3 +1,14 @@
+if(new URLSearchParams(location.search).get('prototype')==='1'){
+ const backLink=document.querySelector('nav>a')
+ backLink.textContent='← 回案例附件'
+ backLink.href='video-review-case.html#files'
+ backLink.target='_top'
+ document.documentElement.style.scrollBehavior='auto'
+ window.addEventListener('load',()=>requestAnimationFrame(()=>{
+   if(location.hash==='#review')document.getElementById('review').scrollIntoView({behavior:'instant'})
+   document.documentElement.style.removeProperty('scroll-behavior')
+ }),{once:true})
+}
 const $=id=>document.getElementById(id)
 function group(id,change,start=0){
  const controls=[...$(id).querySelectorAll('button')]
