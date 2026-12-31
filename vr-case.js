@@ -27,16 +27,6 @@ group('views',i=>{
  $('workflow').innerHTML='<dl class="flow">'+rows.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl>'
 })
 let step=0
-function showFrame(){document.querySelector('.rail').style.setProperty('--pos','37%');$('time').textContent='00:22.78'; $('sub').textContent='從醫學中心到專科診所'+(step?'':'，');$('playerstate').textContent='已定位到留言畫面'}
-$('time').onclick=showFrame
-group('steps',i=>{
- step=i;$('ver').textContent='部門成果影片　'+(i?'V6':'V5');showFrame();$('playerstate').textContent=['留言對應畫面','新版同一幕','已定案的畫面'][i]
- $('note').innerHTML=['<b>主管留言</b>請刪除「專科診所」後的逗號<br><button id="jump">跳到留言畫面 00:22.78</button>','<b>逗號已刪除，仍須等一位主管確認</b>業務主管已確認第 6 版，行銷主管只確認過第 5 版','<b>第 6 版可以交付</b>行銷主管也確認新版後，統籌窗口核對兩位主管同意的版本，再從後台定案'][i]
- if(!i){
- $('sub').textContent='部門成果回顧';$('time').textContent='00:00.00';$('playerstate').textContent='片頭　·　點留言時間跳轉';document.querySelector('.rail').style.setProperty('--pos','0%')
-}
- if(!i)$('jump').onclick=()=>{showFrame();$('time').focus();$('sub').animate([{color:'#ffd786'},{color:'white'}],900)}
-})
 const phases=[['規劃 Plan','先決定什麼情況可以交付','逐支列出剪輯人員和主管名單，同一支影片有多位主管時，要分別保留每個人的回覆','驗收時，必須能查到誰在什麼時間確認了哪一版'],['執行 Do','把需求做成可以試用的網站','專案管理先排出開發順序，與 Claude Code、Codex 協作建立前台、後台與試算表同步','收到留言後，用 AI Project 合併重複意見，保留版本與時間點，再由人核對修改清單'],['檢查 Check','用同一支影片測試多人確認','安排兩位主管先後確認，逐筆比對網站、總覽及各影片分頁的姓名、時間與定案狀態','AI 協助檢查程式和公式，統籌窗口依原始紀錄驗收'],['改善 Act','把試用時遇到的問題列入下一輪測試','有人只想暫停讀字幕，於是將暫停與留言拆成兩個操作','後續替換影片時，再檢查一般暫停是否維持原畫面、留言是否記到正確秒數']]
 group('cycle',i=>{let [a,b,c,d]=phases[i];$('explain').innerHTML='<small>'+a+'</small><h3>'+b+'</h3><p>'+c+'</p><p>'+d+'</p>'})
 let improved=false
